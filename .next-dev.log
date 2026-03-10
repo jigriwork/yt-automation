@@ -1,0 +1,374 @@
+
+> yt-automation-os@0.1.0 dev
+> next dev
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.66:3000
+- Environments: .env.local
+
+✓ Starting...
+✓ Ready in 639ms
+ GET /auth/login 200 in 2.8s (compile: 2.6s, render: 265ms)
+ GET /auth/login 200 in 2.6s (compile: 2.2s, render: 323ms)
+ GET /auth/login 200 in 40ms (compile: 3ms, render: 36ms)
+ GET /auth/login 200 in 34ms (compile: 1917µs, render: 32ms)
+ GET /dashboard 200 in 1137ms (compile: 459ms, render: 677ms)
+ GET /channels 200 in 233ms (compile: 223ms, render: 9ms)
+⨯ {
+  code: 'PGRST205',
+  details: null,
+  hint: null,
+  message: "Could not find the table 'public.channels' in the schema cache"
+}
+ GET /api/channels 500 in 1388ms (compile: 354ms, render: 1034ms)
+⨯ {
+  code: 'PGRST205',
+  details: null,
+  hint: null,
+  message: "Could not find the table 'public.channels' in the schema cache"
+}
+ GET /api/channels 500 in 1497ms (compile: 361ms, render: 1136ms)
+ GET /pipeline 200 in 236ms (compile: 227ms, render: 9ms)
+ GET /dashboard 200 in 47ms (compile: 7ms, render: 40ms)
+✓ Compiled in 24ms
+Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ unhandledRejection: Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ unhandledRejection:  Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ unhandledRejection: Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ unhandledRejection:  Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             }, {
+  digest: '3769198271'
+}
+ GET /dashboard 500 in 2.1s (compile: 10ms, render: 2.1s)
+Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ unhandledRejection: Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ unhandledRejection:  Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ unhandledRejection: Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ unhandledRejection:  Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             },
+⨯ Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at <unknown> (src/lib/supabase/server.ts:19:37)
+    at Array.forEach (<anonymous>)
+    at setAll (src/lib/supabase/server.ts:18:34)
+  17 |                 setAll(cookiesToSet) {
+  18 |                     cookiesToSet.forEach(({ name, value, options }) => {
+> 19 |                         cookieStore.set(name, value, options);
+     |                                     ^
+  20 |                     });
+  21 |                 },
+  22 |             }, {
+  digest: '3769198271'
+}
+ GET /dashboard 500 in 1351ms (compile: 6ms, render: 1344ms)
+✓ Compiled in 27ms
+ GET /auth/login 200 in 349ms (compile: 8ms, render: 340ms)
+ GET /auth/login 200 in 320ms (compile: 3ms, render: 317ms)
+ GET /auth/login 200 in 16ms (compile: 1797µs, render: 14ms)
+ GET /dashboard 200 in 978ms (compile: 151ms, render: 826ms)
+ GET /dashboard 307 in 39ms (compile: 1494µs, render: 38ms)
+ GET /auth/login 200 in 100ms (compile: 7ms, render: 92ms)
+ GET /dashboard 200 in 521ms (compile: 6ms, render: 515ms)
+ GET /channels 200 in 134ms (compile: 85ms, render: 49ms)
+ GET /api/channels 500 in 619ms (compile: 125ms, render: 494ms)
+ GET /api/channels 500 in 723ms (compile: 136ms, render: 587ms)
+ GET /pipeline 200 in 103ms (compile: 82ms, render: 22ms)
+ GET /pipeline 200 in 23ms (compile: 3ms, render: 19ms)
+ GET /analytics 200 in 1017ms (compile: 1008ms, render: 9ms)
+ GET /system-status 200 in 228ms (compile: 205ms, render: 23ms)
+⨯ {
+  code: 'PGRST205',
+  details: null,
+  hint: null,
+  message: "Could not find the table 'public.system_settings' in the schema cache"
+}
+ GET /api/system/status 500 in 626ms (compile: 118ms, render: 508ms)
+⨯ {
+  code: 'PGRST205',
+  details: null,
+  hint: null,
+  message: "Could not find the table 'public.system_settings' in the schema cache"
+}
+ GET /api/system/status 500 in 939ms (compile: 119ms, render: 820ms)
+ GET /settings 200 in 206ms (compile: 198ms, render: 8ms)
+ GET /dashboard 200 in 40ms (compile: 7ms, render: 34ms)
+✓ Compiled in 498ms
+ GET /dashboard 200 in 502ms (compile: 484ms, render: 18ms)
+ GET /dashboard 200 in 489ms (compile: 451ms, render: 38ms)
+ GET /dashboard 200 in 529ms (compile: 214ms, render: 315ms)
+ GET /dashboard 200 in 527ms (compile: 153ms, render: 374ms)
+ GET /auth/login 200 in 177ms (compile: 3ms, render: 174ms)
+ GET /auth/login 200 in 806ms (compile: 428ms, render: 378ms)
+ GET /auth/login 200 in 25ms (compile: 11ms, render: 14ms)
+ GET /auth/login 200 in 499ms (compile: 13ms, render: 486ms)
+ GET /dashboard 200 in 1193ms (compile: 166ms, render: 1027ms)
+ GET /auth/login 200 in 107ms (compile: 36ms, render: 71ms)
+ GET /auth/login 200 in 21ms (compile: 1234µs, render: 19ms)
+ GET /dashboard 307 in 223ms (compile: 91ms, render: 131ms)
+ GET /dashboard 307 in 35ms (compile: 1126µs, render: 34ms)
+ GET / 307 in 171ms (compile: 148ms, render: 23ms)
+ GET / 307 in 18ms (compile: 939µs, render: 17ms)
+ GET /auth/login 200 in 125ms (compile: 25ms, render: 100ms)
+ GET /dashboard 200 in 771ms (compile: 6ms, render: 765ms)
+ POST /api/auth/logout 200 in 440ms (compile: 168ms, render: 272ms)
+ GET /auth/login 200 in 22ms (compile: 5ms, render: 18ms)
+ GET /auth/login 200 in 26ms (compile: 4ms, render: 23ms)
+ GET /dashboard 200 in 510ms (compile: 5ms, render: 504ms)
+ POST /api/auth/logout 200 in 131ms (compile: 3ms, render: 128ms)
+ GET /auth/login 200 in 24ms (compile: 5ms, render: 19ms)
+ GET /auth/login 200 in 25ms (compile: 4ms, render: 21ms)
+✓ Compiled in 52ms
+ GET /auth/login 200 in 189ms (compile: 65ms, render: 124ms)
+✓ Compiled in 57ms
+ GET /auth/login 200 in 117ms (compile: 45ms, render: 73ms)
+ GET /auth/login 200 in 26ms (compile: 3ms, render: 23ms)
+✓ Compiled in 13ms
+ GET /auth/login 200 in 117ms (compile: 46ms, render: 70ms)
+✓ Compiled in 26ms
+ GET /auth/login 200 in 159ms (compile: 41ms, render: 118ms)
+✓ Compiled in 41ms
+ GET /auth/login 200 in 198ms (compile: 50ms, render: 148ms)
+✓ Compiled in 123ms
+ GET /auth/login 200 in 143ms (compile: 39ms, render: 103ms)
+✓ Compiled in 28ms
+ GET /auth/login 200 in 114ms (compile: 40ms, render: 74ms)
+✓ Compiled in 15ms
+ GET /auth/login 200 in 131ms (compile: 5ms, render: 126ms)
+ GET /auth/login 200 in 125ms (compile: 1901µs, render: 123ms)
+ GET /auth/login 200 in 125ms (compile: 17ms, render: 108ms)
+ GET /auth/login 200 in 179ms (compile: 31ms, render: 148ms)
+ GET /auth/login 200 in 179ms (compile: 42ms, render: 137ms)
+ GET /auth/login 200 in 179ms (compile: 52ms, render: 127ms)
+ GET /auth/login 200 in 178ms (compile: 65ms, render: 113ms)
+ GET /auth/login 200 in 178ms (compile: 73ms, render: 105ms)
+ GET /auth/login 200 in 178ms (compile: 81ms, render: 97ms)
+ GET /auth/login 200 in 85ms (compile: 4ms, render: 81ms)
+ GET /auth/login 200 in 59ms (compile: 4ms, render: 55ms)
+ GET /auth/login 200 in 19ms (compile: 5ms, render: 15ms)
+✓ Compiled in 30ms
+ GET /auth/login 200 in 230ms (compile: 15ms, render: 215ms)
+ GET /auth/login 200 in 148ms (compile: 21ms, render: 127ms)
+ GET /auth/login 200 in 103ms (compile: 48ms, render: 56ms)
+ GET /auth/login 200 in 42ms (compile: 3ms, render: 40ms)
+ GET /auth/login 200 in 62ms (compile: 1675µs, render: 60ms)
+ GET /auth/login 200 in 65ms (compile: 2ms, render: 62ms)
+ GET /auth/login 200 in 53ms (compile: 2ms, render: 51ms)
+ GET /auth/login 200 in 37ms (compile: 3ms, render: 35ms)
+ GET /auth/login 200 in 18ms (compile: 3ms, render: 15ms)
+ GET /auth/login 200 in 113ms (compile: 7ms, render: 106ms)
+ GET /auth/login 200 in 76ms (compile: 4ms, render: 72ms)
+ GET /auth/login 200 in 112ms (compile: 3ms, render: 109ms)
+ GET /auth/login 200 in 119ms (compile: 2ms, render: 117ms)
+ GET /auth/login 200 in 156ms (compile: 5ms, render: 151ms)
+ GET /auth/login 200 in 112ms (compile: 5ms, render: 107ms)
+ GET /auth/login 200 in 92ms (compile: 7ms, render: 85ms)
+ GET /auth/login 200 in 54ms (compile: 3ms, render: 51ms)
+ GET /auth/login 200 in 50ms (compile: 7ms, render: 43ms)
+ GET /auth/login 200 in 41ms (compile: 3ms, render: 39ms)
+ GET /auth/login 200 in 49ms (compile: 3ms, render: 46ms)
+ GET /auth/login 200 in 45ms (compile: 1832µs, render: 43ms)
+ GET /auth/login 200 in 34ms (compile: 1897µs, render: 32ms)
+ GET /auth/login 200 in 47ms (compile: 3ms, render: 45ms)
+ GET /auth/login 200 in 38ms (compile: 1513µs, render: 36ms)
+ GET /auth/login 200 in 37ms (compile: 2ms, render: 35ms)
+ GET /auth/login 200 in 35ms (compile: 1775µs, render: 34ms)
+ GET /auth/login 200 in 40ms (compile: 2ms, render: 38ms)
+ GET /auth/login 200 in 38ms (compile: 2ms, render: 36ms)
+ GET /auth/login 200 in 37ms (compile: 1868µs, render: 35ms)
+ GET /auth/login 200 in 31ms (compile: 1377µs, render: 30ms)
+ GET /auth/login 200 in 40ms (compile: 1410µs, render: 39ms)
+ GET /auth/login 200 in 42ms (compile: 1418µs, render: 41ms)
+ GET /auth/login 200 in 42ms (compile: 1692µs, render: 41ms)
+ GET /auth/login 200 in 34ms (compile: 1094µs, render: 33ms)
+ GET /auth/login 200 in 25ms (compile: 1133µs, render: 24ms)
+ GET /auth/login 200 in 13ms (compile: 1299µs, render: 11ms)
+✓ Compiled in 174ms
+ GET /auth/login 200 in 44ms (compile: 29ms, render: 15ms)
+ GET /auth/login 200 in 73ms (compile: 1598µs, render: 71ms)
+ GET /auth/login 200 in 59ms (compile: 3ms, render: 56ms)
+ GET /auth/login 200 in 58ms (compile: 12ms, render: 46ms)
+ GET /auth/login 200 in 48ms (compile: 13ms, render: 35ms)
+ GET /auth/login 200 in 36ms (compile: 14ms, render: 22ms)
+ GET /auth/login 200 in 36ms (compile: 12ms, render: 24ms)
+ GET /auth/login 200 in 66ms (compile: 1280µs, render: 65ms)
+ GET /auth/login 200 in 56ms (compile: 2ms, render: 53ms)
+ GET /auth/login 200 in 55ms (compile: 26ms, render: 29ms)
+ GET /auth/login 200 in 58ms (compile: 18ms, render: 41ms)
+ GET /auth/login 200 in 60ms (compile: 10ms, render: 50ms)
+ GET /auth/login 200 in 64ms (compile: 1642µs, render: 63ms)
+ GET /auth/login 200 in 109ms (compile: 5ms, render: 104ms)
+ GET /auth/login 200 in 84ms (compile: 3ms, render: 81ms)
+ GET /auth/login 200 in 84ms (compile: 17ms, render: 67ms)
+ GET /auth/login 200 in 70ms (compile: 42ms, render: 28ms)
+ GET /auth/login 200 in 29ms (compile: 11ms, render: 18ms)
+ GET /auth/login 200 in 23ms (compile: 1309µs, render: 22ms)
+ GET /auth/login 200 in 89ms (compile: 1474µs, render: 87ms)
+ GET /auth/login 200 in 91ms (compile: 12ms, render: 79ms)
+ GET /auth/login 200 in 76ms (compile: 4ms, render: 72ms)
+ GET /auth/login 200 in 73ms (compile: 32ms, render: 41ms)
+ GET /auth/login 200 in 75ms (compile: 18ms, render: 57ms)
+ GET /auth/login 200 in 44ms (compile: 4ms, render: 40ms)
+ GET /auth/login 200 in 67ms (compile: 4ms, render: 63ms)
+ GET /auth/login 200 in 54ms (compile: 2ms, render: 52ms)
+ GET /auth/login 200 in 43ms (compile: 12ms, render: 31ms)
+ GET /auth/login 200 in 43ms (compile: 23ms, render: 20ms)
+ GET /auth/login 200 in 44ms (compile: 2ms, render: 41ms)
+ GET /auth/login 200 in 22ms (compile: 1472µs, render: 21ms)
+ GET /auth/login 200 in 53ms (compile: 1246µs, render: 52ms)
+ GET /auth/login 200 in 43ms (compile: 2ms, render: 41ms)
+ GET /auth/login 200 in 29ms (compile: 1661µs, render: 27ms)
+ GET /auth/login 200 in 29ms (compile: 10ms, render: 19ms)
+ GET /auth/login 200 in 29ms (compile: 18ms, render: 11ms)
