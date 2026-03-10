@@ -1,6 +1,5 @@
 import type {
     ImageProvider,
-    LlmProvider,
     TtsProvider,
     VideoProvider,
     YoutubeProvider,
@@ -13,7 +12,7 @@ type GenerateJsonInput = {
     temperature?: number;
 };
 
-export const mockLlmProvider: LlmProvider = {
+export const mockLlmProvider = {
     name: "mock",
     async generateJson<T>(input: GenerateJsonInput) {
         const schema = input.schemaName;

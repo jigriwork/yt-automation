@@ -8,6 +8,6 @@ export async function getActiveLlmProvider(): Promise<LlmProvider> {
     const configured = await getActiveTextProvider();
     const selected = (configured ?? serverEnv.ACTIVE_TEXT_PROVIDER) as TextGenerationProviderName;
 
-    if (selected === "openai") return openaiLlmProvider;
-    return mockLlmProvider;
+    if (selected === "openai") return openaiLlmProvider as LlmProvider;
+    return mockLlmProvider as LlmProvider;
 }

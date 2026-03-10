@@ -1,6 +1,5 @@
 import { serverEnv } from "@/lib/server-env";
 import type { Json } from "@/types/database";
-import type { LlmProvider } from "@/server/integrations/providers";
 
 type GenerateJsonInput = {
     systemPrompt: string;
@@ -37,7 +36,7 @@ function extractJson(content: string) {
     throw new Error("OpenAI response did not include a JSON object");
 }
 
-export const openaiLlmProvider: LlmProvider = {
+export const openaiLlmProvider = {
     name: "openai",
     async generateJson<T>(input: GenerateJsonInput) {
         if (!serverEnv.OPENAI_API_KEY) {
