@@ -5,10 +5,13 @@ const KEYS = {
     GLOBAL_PUBLISH_ENABLED: "global_publish_enabled",
     DEFAULT_QUALITY_THRESHOLD: "default_quality_threshold",
     ACTIVE_TEXT_PROVIDER: "active_text_provider",
+    ACTIVE_YOUTUBE_PROVIDER: "active_youtube_provider",
 } as const;
 
 const PROVIDERS = ["mock", "openai"] as const;
 type ActiveProvider = (typeof PROVIDERS)[number];
+const YOUTUBE_PROVIDERS = ["mock", "youtube_data_api"] as const;
+type ActiveYoutubeProvider = (typeof YOUTUBE_PROVIDERS)[number];
 const PROMPT_PROFILES = ["islamic_stories_lessons", "curiosity_mystery_facts"] as const;
 type PromptProfile = (typeof PROMPT_PROFILES)[number];
 
@@ -17,6 +20,7 @@ export async function ensureSystemSettings() {
         { key: KEYS.GLOBAL_PUBLISH_ENABLED, value_json: false },
         { key: KEYS.DEFAULT_QUALITY_THRESHOLD, value_json: serverEnv.DEFAULT_QUALITY_THRESHOLD },
         { key: KEYS.ACTIVE_TEXT_PROVIDER, value_json: serverEnv.ACTIVE_TEXT_PROVIDER },
+        { key: KEYS.ACTIVE_YOUTUBE_PROVIDER, value_json: serverEnv.ACTIVE_YOUTUBE_PROVIDER },
     ] as const;
 
     const { data: existing } = await supabaseAdmin.from("system_settings").select("key").in("key", defaults.map((d) => d.key));
@@ -73,6 +77,27 @@ export async function setActiveTextProvider(provider: ActiveProvider) {
     if (error) throw error;
 }
 
+export async function getActiveYoutubeProvider(): Promise<ActiveYoutubeProvider> {
+    await ensureSystemSettings();
+    const { data } = await supabaseAdmin
+        .from("system_settings")
+        .select("value_json")
+        .eq("key", KEYS.ACTIVE_YOUTUBE_PROVIDER)
+        .single();
+
+    const configured = typeof data?.value_json === "string" ? data.value_json : "";
+    return YOUTUBE_PROVIDERS.includes(configured as ActiveYoutubeProvider)
+        ? (configured as ActiveYoutubeProvider)
+        : serverEnv.ACTIVE_YOUTUBE_PROVIDER;
+}
+
+export async function setActiveYoutubeProvider(provider: ActiveYoutubeProvider) {
+    const { error } = await supabaseAdmin
+        .from("system_settings")
+        .upsert({ key: KEYS.ACTIVE_YOUTUBE_PROVIDER, value_json: provider }, { onConflict: "key" });
+    if (error) throw error;
+}
+
 export async function setGlobalPublishEnabled(value: boolean) {
     const { error } = await supabaseAdmin
         .from("system_settings")
@@ -104,6 +129,15 @@ export async function listChannelPromptProfiles() {
         name: row.name,
         promptProfile: profileMap.get(row.id) ?? null,
     }));
+}
+
+export async function getSystemProviderSettings() {
+    const [activeTextProvider, activeYoutubeProvider] = await Promise.all([
+        getActiveTextProvider(),
+        getActiveYoutubeProvider(),
+    ]);
+
+    return { activeTextProvider, activeYoutubeProvider };
 }
 
 export async function setChannelPromptProfile(channelId: string, promptProfile: string | null) {

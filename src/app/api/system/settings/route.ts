@@ -3,10 +3,12 @@ import { apiError, apiOk, safeParseJson } from "@/server/api/http";
 import { requireOwnerApi } from "@/server/auth/owner";
 import {
     getActiveTextProvider,
+    getActiveYoutubeProvider,
     getDefaultQualityThreshold,
     getGlobalPublishEnabled,
     listChannelPromptProfiles,
     setActiveTextProvider,
+    setActiveYoutubeProvider,
     setChannelPromptProfile,
     setDefaultQualityThreshold,
     setGlobalPublishEnabled,
@@ -16,6 +18,7 @@ const patchSchema = z.object({
     globalPublishEnabled: z.boolean().optional(),
     defaultQualityThreshold: z.number().min(0).max(1).optional(),
     activeTextProvider: z.enum(["mock", "openai"]).optional(),
+    activeYoutubeProvider: z.enum(["mock", "youtube_data_api"]).optional(),
     channelPromptProfiles: z
         .array(
             z.object({
@@ -27,10 +30,11 @@ const patchSchema = z.object({
 });
 
 async function loadSettingsPayload() {
-    const [globalPublishEnabled, defaultQualityThreshold, activeTextProvider, channelPromptProfiles] = await Promise.all([
+    const [globalPublishEnabled, defaultQualityThreshold, activeTextProvider, activeYoutubeProvider, channelPromptProfiles] = await Promise.all([
         getGlobalPublishEnabled(),
         getDefaultQualityThreshold(),
         getActiveTextProvider(),
+        getActiveYoutubeProvider(),
         listChannelPromptProfiles(),
     ]);
 
@@ -38,6 +42,7 @@ async function loadSettingsPayload() {
         globalPublishEnabled,
         defaultQualityThreshold,
         activeTextProvider,
+        activeYoutubeProvider,
         channelPromptProfiles,
     };
 }
@@ -78,6 +83,9 @@ export async function PATCH(request: Request) {
         }
         if (payload.activeTextProvider) {
             await setActiveTextProvider(payload.activeTextProvider);
+        }
+        if (payload.activeYoutubeProvider) {
+            await setActiveYoutubeProvider(payload.activeYoutubeProvider);
         }
         if (payload.channelPromptProfiles) {
             for (const item of payload.channelPromptProfiles) {

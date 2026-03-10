@@ -8,9 +8,17 @@ const serverEnvSchema = z.object({
     CRON_SECRET: z.string().min(16),
     DEFAULT_QUALITY_THRESHOLD: z.coerce.number().min(0).max(1).default(0.75),
     ACTIVE_TEXT_PROVIDER: z.enum(["mock", "openai"]).default("mock"),
+    ACTIVE_YOUTUBE_PROVIDER: z.enum(["mock", "youtube_data_api"]).default("mock"),
     OPENAI_API_KEY: z.string().min(1).optional(),
     OPENAI_BASE_URL: z.string().url().default("https://api.openai.com/v1"),
     OPENAI_TEXT_MODEL: z.string().min(1).default("gpt-4o-mini"),
+    YOUTUBE_DATA_API_KEY: z.string().min(1).optional(),
+    YOUTUBE_OAUTH_CLIENT_ID: z.string().min(1).optional(),
+    YOUTUBE_OAUTH_CLIENT_SECRET: z.string().min(1).optional(),
+    YOUTUBE_OAUTH_REFRESH_TOKEN: z.string().min(1).optional(),
+    YOUTUBE_UPLOAD_DEFAULT_VISIBILITY: z.enum(["private", "unlisted", "public"]).default("private"),
+    YOUTUBE_DATA_API_STUB_MODE: z.coerce.boolean().default(true),
+    ARTIFACT_STORAGE_ROOT: z.string().min(1).default("storage/artifacts"),
 });
 
 export const serverEnv = serverEnvSchema.parse({
@@ -21,7 +29,15 @@ export const serverEnv = serverEnvSchema.parse({
     CRON_SECRET: process.env.CRON_SECRET,
     DEFAULT_QUALITY_THRESHOLD: process.env.DEFAULT_QUALITY_THRESHOLD,
     ACTIVE_TEXT_PROVIDER: process.env.ACTIVE_TEXT_PROVIDER,
+    ACTIVE_YOUTUBE_PROVIDER: process.env.ACTIVE_YOUTUBE_PROVIDER,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
     OPENAI_BASE_URL: process.env.OPENAI_BASE_URL,
     OPENAI_TEXT_MODEL: process.env.OPENAI_TEXT_MODEL,
+    YOUTUBE_DATA_API_KEY: process.env.YOUTUBE_DATA_API_KEY,
+    YOUTUBE_OAUTH_CLIENT_ID: process.env.YOUTUBE_OAUTH_CLIENT_ID,
+    YOUTUBE_OAUTH_CLIENT_SECRET: process.env.YOUTUBE_OAUTH_CLIENT_SECRET,
+    YOUTUBE_OAUTH_REFRESH_TOKEN: process.env.YOUTUBE_OAUTH_REFRESH_TOKEN,
+    YOUTUBE_UPLOAD_DEFAULT_VISIBILITY: process.env.YOUTUBE_UPLOAD_DEFAULT_VISIBILITY,
+    YOUTUBE_DATA_API_STUB_MODE: process.env.YOUTUBE_DATA_API_STUB_MODE,
+    ARTIFACT_STORAGE_ROOT: process.env.ARTIFACT_STORAGE_ROOT,
 });

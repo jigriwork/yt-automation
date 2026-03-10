@@ -3,16 +3,12 @@ import type {
     TtsProvider,
     VideoProvider,
     YoutubeProvider,
+    YoutubeUploadInput,
+    LlmProvider,
+    GenerateJsonInput,
 } from "@/server/integrations/providers";
 
-type GenerateJsonInput = {
-    systemPrompt: string;
-    userPrompt: string;
-    schemaName: string;
-    temperature?: number;
-};
-
-export const mockLlmProvider = {
+export const mockLlmProvider: LlmProvider = {
     name: "mock",
     async generateJson<T>(input: GenerateJsonInput) {
         const schema = input.schemaName;
@@ -88,7 +84,69 @@ export const mockVideoProvider: VideoProvider = {
 };
 
 export const mockYoutubeProvider: YoutubeProvider = {
-    async upload() {
-        return { videoId: `yt_${Math.random().toString(36).slice(2, 10)}`, raw: { provider: "mock-youtube" } };
+    name: "mock",
+    validateUploadInput(input: YoutubeUploadInput) {
+        if (!input.title.trim()) throw new Error("YouTube upload title is required");
+        if (!input.videoUrl.trim()) throw new Error("YouTube upload videoUrl is required");
+        if (!input.scheduledFor) throw new Error("YouTube upload scheduledFor is required");
+        return {
+            ...input,
+            title: input.title.trim(),
+            description: input.description.trim(),
+            tags: input.tags.filter((tag) => tag.trim().length > 0).slice(0, 15),
+            visibility: input.visibility ?? "private",
+        };
+    },
+    buildUploadRequest(input) {
+        const payload = this.validateUploadInput(input);
+        return {
+            endpoint: "mock://youtube/upload",
+            method: "POST",
+            headers: {},
+            body: {
+                snippet: {
+                    title: payload.title,
+                    description: payload.description,
+                    tags: payload.tags,
+                },
+                status: {
+                    privacyStatus: payload.visibility,
+                    publishAt: payload.scheduledFor,
+                },
+                media: {
+                    videoUrl: payload.videoUrl,
+                },
+            },
+        };
+    },
+    async upload(input) {
+        const request = this.buildUploadRequest(input);
+        const providerResponseId = `mock_req_${Math.random().toString(36).slice(2, 10)}`;
+        const providerVideoId = `yt_${Math.random().toString(36).slice(2, 10)}`;
+        return {
+            providerName: "mock",
+            success: true,
+            uploadState: "scheduled",
+            providerVideoId,
+            providerResponseId,
+            scheduledFor: input.scheduledFor,
+            message: "Mock provider scheduled upload",
+            raw: {
+                provider: "mock-youtube",
+                request,
+                response: {
+                    id: providerResponseId,
+                    videoId: providerVideoId,
+                },
+            },
+        };
+    },
+    async getStatus() {
+        return {
+            provider: "mock",
+            healthy: true,
+            mode: "mock",
+            message: "Mock YouTube provider is active",
+        };
     },
 };

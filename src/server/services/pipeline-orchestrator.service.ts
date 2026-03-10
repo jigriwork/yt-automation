@@ -5,6 +5,7 @@ import { generateMetadata } from "@/server/services/pipeline/metadata-pipeline.s
 import { scoreScript } from "@/server/services/pipeline/quality-pipeline.service";
 import { generateScriptFromTopic } from "@/server/services/pipeline/script-pipeline.service";
 import { generateTopicForChannel } from "@/server/services/pipeline/topic-pipeline.service";
+import { buildPublishReadyPackage } from "@/server/services/publish-package.service";
 import { enqueuePublishJob, processNextPublishJob } from "@/server/services/publish-queue.service";
 
 export async function runPipelineForChannel(channelId: string) {
@@ -12,6 +13,7 @@ export async function runPipelineForChannel(channelId: string) {
     let script: Awaited<ReturnType<typeof generateScriptFromTopic>> | null = null;
     let scoreResult: Awaited<ReturnType<typeof scoreScript>> | null = null;
     let metadata: Awaited<ReturnType<typeof generateMetadata>> | null = null;
+    let publishPackage: Awaited<ReturnType<typeof buildPublishReadyPackage>> | null = null;
     let publishJob: Awaited<ReturnType<typeof enqueuePublishJob>> | null = null;
 
     try {
@@ -88,7 +90,20 @@ export async function runPipelineForChannel(channelId: string) {
     }
 
     try {
-        publishJob = await enqueuePublishJob({ channelId, scriptId: script.id, metadataJobId: metadata.id });
+        publishPackage = await buildPublishReadyPackage({
+            channelId,
+            topicJobId: topic.id,
+            scriptId: script.id,
+            scriptScoreId: scoreResult.scriptScore.id,
+            metadataJobId: metadata.id,
+        });
+
+        publishJob = await enqueuePublishJob({
+            channelId,
+            scriptId: script.id,
+            metadataJobId: metadata.id,
+            publishPackageId: publishPackage.id,
+        });
     } catch (error) {
         const message = error instanceof Error ? error.message : "Publish enqueue failed";
         await createExceptionLog({
@@ -98,17 +113,40 @@ export async function runPipelineForChannel(channelId: string) {
             refTable: "scripts",
             refId: script.id,
         });
-        return { topic, script, score: scoreResult.scriptScore, metadata, publishJob: null, blocked: true, stage: "publish_enqueue" as const };
+        return {
+            topic,
+            script,
+            score: scoreResult.scriptScore,
+            metadata,
+            publishPackage,
+            publishJob: null,
+            blocked: true,
+            stage: "publish_enqueue" as const,
+        };
     }
 
     await createAuditLog({
         action: "pipeline.enqueued_for_publish",
         targetTable: "publish_jobs",
         targetId: publishJob.id,
-        context: { channelId, scriptId: script.id, metadataJobId: metadata.id },
+        context: {
+            channelId,
+            scriptId: script.id,
+            metadataJobId: metadata.id,
+            publishPackageId: publishPackage.id,
+        },
     });
 
-    return { topic, script, score: scoreResult.scriptScore, metadata, publishJob, blocked: false, stage: "done" as const };
+    return {
+        topic,
+        script,
+        score: scoreResult.scriptScore,
+        metadata,
+        publishPackage,
+        publishJob,
+        blocked: false,
+        stage: "done" as const,
+    };
 }
 
 export async function runPipelineForNextActiveChannel() {

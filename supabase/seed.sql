@@ -57,6 +57,7 @@ insert into public.system_settings (key, value_json)
 values
   ('global_publish_enabled', 'true'::jsonb),
   ('default_quality_threshold', '0.75'::jsonb),
-  ('active_text_provider', '"mock"'::jsonb)
+  ('active_text_provider', '"mock"'::jsonb),
+  ('active_youtube_provider', '"mock"'::jsonb)
 on conflict (key) do update
 set value_json = excluded.value_json;
